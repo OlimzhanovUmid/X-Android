@@ -15,40 +15,37 @@
  * limitations under the License.
  */
 
-package me.vkryl.android.text;
+package me.vkryl.android.text
 
-import android.text.Spannable;
-import android.text.Spanned;
+import android.text.Spannable
+import android.text.Spanned
 
-final class TextUtils {
-  private TextUtils () { }
+object TextUtils {
+  @JvmStatic
+  fun copySpans (source: Spanned, start: Int, end: Int,
+                 kind: Class<*>?,
+                 dest: Spannable, destoff: Int) {
+    val spanKind: Class<*> = kind ?: Any::class.java
 
-  public static void copySpans (Spanned source, int start, int end,
-                                Class<?> kind,
-                                Spannable dest, int destoff) {
-    if (kind == null) {
-      kind = Object.class;
-    }
+    val spans = source.getSpans(start, end, spanKind)
 
-    Object[] spans = source.getSpans(start, end, kind);
+    if (spans == null || spans.isEmpty())
+      return
 
-    if (spans == null || spans.length == 0)
-      return;
-
-    for (Object span : spans) {
-      int st = source.getSpanStart(span);
-      int en = source.getSpanEnd(span);
-      int fl = source.getSpanFlags(span);
+    for (span in spans) {
+      var st = source.getSpanStart(span)
+      var en = source.getSpanEnd(span)
+      val fl = source.getSpanFlags(span)
 
       if (st < start)
-        st = start;
+        st = start
       if (en > end)
-        en = end;
+        en = end
       try {
         dest.setSpan(span, st - start + destoff, en - start + destoff,
-          fl);
-      } catch (Throwable t) {
-        t.printStackTrace();
+          fl)
+      } catch (t: Throwable) {
+        t.printStackTrace()
       }
     }
   }

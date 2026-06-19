@@ -17,17 +17,8 @@
  * File created on 11/09/2022, 12:41.
  */
 
-package me.vkryl.android.html;
+package me.vkryl.android.html
 
-public class HtmlTag {
-  public final String openTag, closeTag;
-
-  public HtmlTag (String openTag, String closeTag) {
-    this.openTag = openTag;
-    this.closeTag = closeTag;
-  }
-
-  public HtmlTag (String tagName) {
-    this("<" + tagName + ">", "</" + tagName + ">");
-  }
+class HtmlTag (@JvmField val openTag: String, @JvmField val closeTag: String) {
+  constructor(tagName: String) : this("<$tagName>", "</$tagName>")
 }
