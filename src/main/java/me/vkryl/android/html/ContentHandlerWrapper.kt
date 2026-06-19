@@ -73,7 +73,7 @@ open class ContentHandlerWrapper (private val wrapped: ContentHandler) : Content
   }
 
   @Throws(SAXException::class)
-  override fun processingInstruction (target: String, data: String) {
+  override fun processingInstruction (target: String, data: String?) {
     wrapped.processingInstruction(target, data)
   }
 
