@@ -15,19 +15,12 @@
  * limitations under the License.
  */
 
-package me.vkryl.android.text;
+package me.vkryl.android.text
 
-import me.vkryl.core.ArrayUtils;
+import me.vkryl.core.contains
 
-public class RestrictFilter extends AcceptFilter {
-  private final char[] restrictedChars;
-
-  public RestrictFilter (char[] restrictedChars) {
-    this.restrictedChars = restrictedChars;
-  }
-
-  @Override
-  protected boolean accept (char c) {
-    return !ArrayUtils.contains(restrictedChars, c);
+class RestrictFilter (private val restrictedChars: CharArray) : AcceptFilter() {
+  override fun accept (c: Char): Boolean {
+    return !contains(restrictedChars, c)
   }
 }
