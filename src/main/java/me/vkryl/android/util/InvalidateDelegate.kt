@@ -17,8 +17,8 @@
  * File created on 19/05/15 at 11:04
  */
 
-package me.vkryl.android.util;
+package me.vkryl.android.util
 
-public interface InvalidateDelegate {
-  void invalidate ();
+fun interface InvalidateDelegate {
+  fun invalidate ()
 }

@@ -17,8 +17,8 @@
  * File created on 25/08/2022, 19:39.
  */
 
-package me.vkryl.android.util;
+package me.vkryl.android.util
 
-public interface InvalidateContentProvider {
-  boolean invalidateContent (Object cause);
+fun interface InvalidateContentProvider {
+  fun invalidateContent (cause: Any?): Boolean
 }
