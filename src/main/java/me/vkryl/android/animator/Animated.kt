@@ -17,14 +17,14 @@
  * File created on 26/03/16 at 03:18
  */
 
-package me.vkryl.android.animator;
+package me.vkryl.android.animator
 
-import android.view.View;
+import android.view.View
 
-import me.vkryl.android.ViewUtils;
+import me.vkryl.android.runJustBeforeBeingDrawn
 
-public interface Animated {
-  default void runOnceViewBecomesReady (View view, Runnable action) {
-    ViewUtils.runJustBeforeBeingDrawn(view, action);
+interface Animated {
+  fun runOnceViewBecomesReady (view: View, action: Runnable) {
+    runJustBeforeBeingDrawn(view, action)
   }
 }

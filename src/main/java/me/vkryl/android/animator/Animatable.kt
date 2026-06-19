@@ -15,13 +15,13 @@
  * limitations under the License.
  */
 
-package me.vkryl.android.animator;
+package me.vkryl.android.animator
 
-public interface Animatable {
-  void finishAnimation (boolean applyFutureState);
-  boolean applyAnimation (float factor);
+interface Animatable {
+  fun finishAnimation (applyFutureState: Boolean)
+  fun applyAnimation (factor: Float): Boolean
 
-  default boolean hasChanges () { return false; }
-  default void prepareChanges () { }
-  default void applyChanges () { }
+  fun hasChanges (): Boolean = false
+  fun prepareChanges () { }
+  fun applyChanges () { }
 }
