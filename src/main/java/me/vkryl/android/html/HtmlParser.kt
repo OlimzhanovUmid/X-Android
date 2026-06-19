@@ -78,7 +78,7 @@ class HtmlParser {
     private const val ROOT_TAG_NAME = "tg-unsupported"
 
     @JvmStatic
-    fun fromHtml (htmlText: String, imageGetter: Html.ImageGetter?, handler: TagHandler?): CharSequence {
+    fun fromHtml (htmlText: String?, imageGetter: Html.ImageGetter?, handler: TagHandler?): CharSequence {
       var html = htmlText
       val tagHandler: Html.TagHandler?
       if (handler != null) {

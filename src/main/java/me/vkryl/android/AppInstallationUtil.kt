@@ -186,16 +186,16 @@ object AppInstallationUtil {
 
   // Do not allow non-store URLs for compliance
 
-  class DownloadUrl (@InstallerId @JvmField val installerId: Int, @JvmField val url: String) {
-    constructor(url: String) : this(InstallerId.UNKNOWN, url)
+  class DownloadUrl (@InstallerId @JvmField val installerId: Int, @JvmField val url: String?) {
+    constructor(url: String?) : this(InstallerId.UNKNOWN, url)
   }
 
   class PublicMarketUrls (
-    @JvmField val defaultDownloadUrl: String,
-    @JvmField val googlePlayUrl: String,
-    @JvmField val galaxyStoreUrl: String,
-    @JvmField val huaweiAppGalleryUrl: String,
-    @JvmField val amazonAppStoreUrl: String
+    @JvmField val defaultDownloadUrl: String?,
+    @JvmField val googlePlayUrl: String?,
+    @JvmField val galaxyStoreUrl: String?,
+    @JvmField val huaweiAppGalleryUrl: String?,
+    @JvmField val amazonAppStoreUrl: String?
   ) {
     fun toDownloadUrl (@InstallerId installerId: Int, serverSuggestedDownloadUrl: String?): DownloadUrl {
       when (installerId) {
@@ -210,7 +210,7 @@ object AppInstallationUtil {
           if (!isEmpty(amazonAppStoreUrl)) return DownloadUrl(installerId, amazonAppStoreUrl)
       }
       if (!isEmpty(serverSuggestedDownloadUrl)) {
-        return DownloadUrl(InstallerId.UNKNOWN, serverSuggestedDownloadUrl!!)
+        return DownloadUrl(InstallerId.UNKNOWN, serverSuggestedDownloadUrl)
       }
       if (!isEmpty(defaultDownloadUrl)) {
         return DownloadUrl(InstallerId.UNKNOWN, defaultDownloadUrl)
