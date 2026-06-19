@@ -17,31 +17,25 @@
  * File created on 01/12/2016
  */
 
-package me.vkryl.android.widget;
+package me.vkryl.android.widget
 
-import android.content.Context;
-import android.view.View;
+import android.content.Context
+import android.view.View
+import me.vkryl.android.animator.Animated
 
-import me.vkryl.android.animator.Animated;
+open class AnimatedFrameLayout(context: Context) : FrameLayoutFix(context), Animated {
+  private var pendingAction: Runnable? = null
 
-public class AnimatedFrameLayout extends FrameLayoutFix implements Animated {
-  public AnimatedFrameLayout (Context context) {
-    super(context);
+  override fun runOnceViewBecomesReady (view: View, action: Runnable) {
+    this.pendingAction = action
   }
 
-  private Runnable pendingAction;
-
-  @Override
-  public void runOnceViewBecomesReady (View view, Runnable action) {
-    this.pendingAction = action;
-  }
-
-  @Override
-  protected void onLayout (boolean changed, int left, int top, int right, int bottom) {
-    super.onLayout(changed, left, top, right, bottom);
-    if (pendingAction != null) {
-      pendingAction.run();
-      pendingAction = null;
+  protected open override fun onLayout (changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
+    super.onLayout(changed, left, top, right, bottom)
+    val action = pendingAction
+    if (action != null) {
+      action.run()
+      pendingAction = null
     }
   }
 }
