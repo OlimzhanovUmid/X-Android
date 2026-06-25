@@ -35,7 +35,7 @@ import me.vkryl.android.startAnimator
 import me.vkryl.core.setFlag
 
 class FactorAnimator {
-  interface Target {
+  fun interface Target {
     fun onFactorChanged (id: Int, factor: Float, fraction: Float, callee: FactorAnimator?)
     fun onFactorChangeFinished (id: Int, finalFactor: Float, callee: FactorAnimator?) { }
   }
